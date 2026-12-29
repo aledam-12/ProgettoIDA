@@ -9,7 +9,7 @@ Piano operativo derivato dalla proposta di progetto (*Beyond IMDb Ratings: An In
 | # | Task | Branch suggerito | Stato | Dipendenze | Ambiente consigliato |
 |---|---|---|---|---|---|
 | 1 | Preprocessing IMDb e segmentazione frasi | *(già su `main`)* | Completato | — | Locale (CPU) |
-| 2 | Abuse Detection (DistilBERT + HSOL) | `feature/task-02-abuse-detection` | Da fare | Task 1 | Locale (GPU CUDA) |
+| 2 | Abuse Detection (DistilBERT + HSOL) | `feature/task-02-abuse-detection` | Completato | Task 1 | Locale (GPU CUDA) |
 | 3 | Emotion Analysis (DistilBERT + GoEmotions) | `feature/task-03-emotion-analysis` | Da fare | Task 1 | Locale (GPU CUDA) |
 | 4 | Aspect-Based Sentiment Analysis (BART-large-MNLI) | `feature/task-04-absa` | Da fare | Task 1 | Locale (GPU CUDA) |
 | 5 | Integrazione dataset analitico unificato | `feature/task-05-data-integration` | Da fare | Task 2, 3, 4 | Locale (CPU) |
@@ -34,10 +34,10 @@ Piano operativo derivato dalla proposta di progetto (*Beyond IMDb Ratings: An In
 - **Branch:** `feature/task-02-abuse-detection`
 - **Obiettivo:** addestrare un modello `distilbert-base-uncased` su HSOL (3 classi: `Hate Speech`, `Offensive Language`, `Neither`) ed eseguire inferenza sia sulle recensioni complete sia sulle singole frasi IMDb.
 - **Attività:**
-  1. Caricamento e split stratificato (train/val/test) del dataset HSOL (`labeled_data.csv`).
-  2. Fine-tuning DistilBERT con gestione dello sbilanciamento delle classi (es. `class_weight` o metriche Macro-F1) e salvataggio pesi/metriche.
-  3. Script/notebook di inferenza batchata su `imdb_reviews_clean.parquet` e `imdb_sentences.parquet` con salvataggio probabilità e classe predetta.
-- **Deliverable:** `src/abuse_detection.py`, `notebooks/02_abuse_detection.ipynb`, `tests/test_abuse_detection.py`.
+  1. Caricamento, pulizia `preprocess_text` e split stratificato 80/20 del dataset HSOL (`labeled_data.csv`), fedeli a `paper_reference/abuse_detection/hatespeechtraining.py`.
+  2. Fine-tuning di `distilbert-base-uncased` con gli iperparametri esatti del paper (5 epoche, `batch_size=2`, `grad_accum=4`, `warmup_steps=500`, `lr=3e-5`, `weight_decay=0.005`, `max_length=256`, `fp16`, loss standard non pesata) e valutazione sullo split 20%.
+  3. Inferenza batchata su `imdb_reviews_clean.parquet` e `imdb_sentences.parquet` con checkpointing incrementale su disco.
+- **Deliverable:** `src/abuse_detection.py`, `notebooks/02_abuse_detection.ipynb`, `tests/test_abuse_detection.py`, `scripts/test_task2_manual.sh`.
 - **Output (ignorati da Git):** `abuse_reviews.parquet`, `abuse_sentences.parquet`, metriche JSON.
 - **Criterio di completamento:** modello valutato su test set HSOL (report + confusion matrix) e predizioni salvate a livello recensione e frase.
 
