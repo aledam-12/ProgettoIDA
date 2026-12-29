@@ -13,6 +13,8 @@ PROCESSED_DATA_DIR = DATA_DIR / "processed"
 CHECKPOINTS_DIR = PROCESSED_DATA_DIR / "checkpoints"
 MODELS_DIR = PROJECT_ROOT / "models"
 ABUSE_MODEL_DIR = MODELS_DIR / "abuse_distilbert"
+EMOTION_MODEL_DIR = MODELS_DIR / "go_emotions_trained_model"
+ZENODO_EMOTION_RECORD_ID = "19229696"
 
 # Rating IMDb validi e fasce di valutazione (coerenti con il paper di riferimento)
 VALID_RATINGS = tuple(range(1, 11))
@@ -68,6 +70,52 @@ GO_EMOTIONS_LABELS = (
     "surprise",
     "neutral",
 )
+
+# Raggruppamento ufficiale GoEmotions (Demszky et al., ACL 2020: 12 + 11 + 4 + 1 = 28)
+GO_EMOTIONS_POSITIVE = frozenset(
+    {
+        "admiration",
+        "amusement",
+        "approval",
+        "caring",
+        "desire",
+        "excitement",
+        "gratitude",
+        "joy",
+        "love",
+        "optimism",
+        "pride",
+        "relief",
+    }
+)
+GO_EMOTIONS_NEGATIVE = frozenset(
+    {
+        "anger",
+        "annoyance",
+        "disappointment",
+        "disapproval",
+        "disgust",
+        "embarrassment",
+        "fear",
+        "grief",
+        "nervousness",
+        "remorse",
+        "sadness",
+    }
+)
+GO_EMOTIONS_AMBIGUOUS = frozenset({"confusion", "curiosity", "realization", "surprise"})
+
+
+def emotion_to_group(emotion: str) -> str:
+    """Mappa un'etichetta GoEmotions nel gruppo emotivo ufficiale."""
+    key = emotion.strip().lower()
+    if key in GO_EMOTIONS_POSITIVE:
+        return "positive"
+    if key in GO_EMOTIONS_NEGATIVE:
+        return "negative"
+    if key in GO_EMOTIONS_AMBIGUOUS:
+        return "ambiguous"
+    return "neutral"
 
 # 5 aspetti cinematografici e polarità per Aspect-Based Sentiment Analysis (BART-large-MNLI)
 MOVIE_ASPECTS = (

@@ -10,7 +10,7 @@ Piano operativo derivato dalla proposta di progetto (*Beyond IMDb Ratings: An In
 |---|---|---|---|---|---|
 | 1 | Preprocessing IMDb e segmentazione frasi | *(già su `main`)* | Completato | — | Locale (CPU) |
 | 2 | Abuse Detection (DistilBERT + HSOL) | `feature/task-02-abuse-detection` | Completato | Task 1 | Locale (GPU CUDA) |
-| 3 | Emotion Analysis (DistilBERT + GoEmotions) | `feature/task-03-emotion-analysis` | Da fare | Task 1 | Locale (GPU CUDA) |
+| 3 | Emotion Analysis (DistilBERT + GoEmotions) | `feature/task-03-emotion-analysis` | Completato | Task 1 | Locale (GPU CUDA) |
 | 4 | Aspect-Based Sentiment Analysis (BART-large-MNLI) | `feature/task-04-absa` | Da fare | Task 1 | Locale (GPU CUDA) |
 | 5 | Integrazione dataset analitico unificato | `feature/task-05-data-integration` | Da fare | Task 2, 3, 4 | Locale (CPU) |
 | 6 | Esecuzione dei 7 esperimenti e visualizzazioni | `feature/task-06-experiments-viz` | Da fare | Task 5 | Locale (CPU) |
@@ -45,14 +45,14 @@ Piano operativo derivato dalla proposta di progetto (*Beyond IMDb Ratings: An In
 
 ### Task 3 — Emotion Analysis (DistilBERT + GoEmotions)
 - **Branch:** `feature/task-03-emotion-analysis`
-- **Obiettivo:** addestrare un modello `distilbert-base-uncased` multi-label su GoEmotions (27 emozioni + `neutral`) ed eseguire inferenza su recensioni e frasi IMDb.
+- **Obiettivo:** utilizzare direttamente i **pesi ufficiali pre-addestrati del paper** (Zenodo DOI `10.5281/zenodo.19229696`, DistilBERT multi-label su GoEmotions: 27 emozioni + `neutral`), valutarli su GoEmotions ed eseguire inferenza su recensioni e frasi IMDb.
 - **Attività:**
-  1. Caricamento di GoEmotions (`simplified`, split ufficiali `train`/`validation`/`test`).
-  2. Fine-tuning multi-label (`BCEWithLogitsLoss`), taratura soglia di attivazione su validation set e calcolo Micro/Macro F1.
-  3. Inferenza batchata su `imdb_reviews_clean.parquet` e `imdb_sentences.parquet` (salvando probabilità e top-k/etichette sopra soglia).
-- **Deliverable:** `src/emotion_analysis.py`, `notebooks/03_emotion_analysis.ipynb`, `tests/test_emotion_analysis.py`.
-- **Output (ignorati da Git):** `emotions_reviews.parquet`, `emotions_sentences.parquet`, metriche JSON.
-- **Criterio di completamento:** valutazione multi-label documentata e predizioni coerenti su recensioni e frasi.
+  1. Download automatico ed estrazione pulita dei pesi ufficiali Zenodo in `models/go_emotions_trained_model/`.
+  2. Doppia valutazione su GoEmotions (`simplified`): single-label stile `paper_reference/emotion_analysis/test.py` + multi-label (`sigmoid`, Micro/Macro/Samples F1 con taratura soglia su `validation`) sullo split `test` ufficiale.
+  3. Inferenza batchata su `imdb_reviews_clean.parquet` (`max_length=512`) e `imdb_sentences.parquet` (`max_length=128`) con checkpointing incrementale su disco (top-3 emozioni stile paper, emozioni attive sopra soglia e gruppi positivi/negativi/ambigui/neutrali).
+- **Deliverable:** `src/emotion_analysis.py`, `notebooks/03_emotion_analysis.ipynb`, `tests/test_emotion_analysis.py`, `scripts/test_task3_manual.sh`.
+- **Output (ignorati da Git):** `models/go_emotions_trained_model/`, `emotions_reviews.parquet`, `emotions_sentences.parquet`, `emotions_summary.json`, `eval_metrics.json`.
+- **Criterio di completamento:** valutazione doppia documentata e predizioni coerenti su recensioni e frasi.
 
 ---
 
