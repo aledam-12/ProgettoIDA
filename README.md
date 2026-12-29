@@ -19,7 +19,7 @@ Il lavoro estende lo studio di Guoxiang Ren e Rohitash Chandra (*"Analysis of IM
 ```text
 .
 ├── README.md                 # Documentazione del progetto
-├── requirements.txt          # Dipendenze Python (locale e Google Colab)
+├── requirements.txt          # Dipendenze Python per l'ambiente locale
 ├── paper_reference/          # Script utili del paper originale (baseline di riferimento)
 ├── data/                     # Istruzioni dataset (CSV/ZIP/Parquet esclusi da Git)
 │   ├── raw/                  # Dataset grezzi (IMDb, HSOL)
@@ -28,13 +28,13 @@ Il lavoro estende lo studio di Guoxiang Ren e Rohitash Chandra (*"Analysis of IM
 ├── src/                      # Codice modulare del progetto
 │   ├── config.py             # Percorsi e costanti condivise (aspetti, etichette, rating)
 │   └── preprocessing.py      # Task 1: pulizia, deduplica e segmentazione in frasi
-├── notebooks/                # Notebook pronti per Google Colab / Jupyter
+├── notebooks/                # Notebook Jupyter per esecuzione e analisi locale
 │   └── 01_imdb_preprocessing.ipynb
 └── tests/                    # Test automatici sui moduli in src/
     └── test_preprocessing.py
 ```
 
-## Avvio Rapido (Locale o Google Colab)
+## Avvio Rapido (Esecuzione Locale)
 
 ### 1. Installazione dipendenze
 
@@ -57,7 +57,7 @@ python -m src.preprocessing \
   --output-format csv
 ```
 
-Oppure apri il notebook Colab-ready [notebooks/01_imdb_preprocessing.ipynb](notebooks/01_imdb_preprocessing.ipynb).
+Oppure apri il notebook Jupyter [notebooks/01_imdb_preprocessing.ipynb](notebooks/01_imdb_preprocessing.ipynb).
 
 ### 4. Test automatici
 

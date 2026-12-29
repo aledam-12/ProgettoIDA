@@ -488,7 +488,7 @@ def run_preprocessing(
     sample_size: int | None = None,
     random_state: int = 42,
 ) -> tuple[pd.DataFrame, pd.DataFrame, PreprocessingStats, dict[str, Path]]:
-    """Entry point programmatico completo per locale e Google Colab."""
+    """Entry point programmatico completo della pipeline di preprocessing."""
     raw_df, csv_files = load_raw_imdb_reviews(input_dir)
     if sample_size is not None and sample_size < len(raw_df):
         raw_df = raw_df.sample(n=sample_size, random_state=random_state).reset_index(drop=True)
