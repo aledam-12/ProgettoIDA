@@ -7,7 +7,12 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
 RAW_DATA_DIR = DATA_DIR / "raw"
 RAW_IMDB_DIR = RAW_DATA_DIR / "imdb"
+RAW_HSOL_DIR = RAW_DATA_DIR / "hsol"
+RAW_HSOL_CSV = RAW_HSOL_DIR / "labeled_data.csv"
 PROCESSED_DATA_DIR = DATA_DIR / "processed"
+CHECKPOINTS_DIR = PROCESSED_DATA_DIR / "checkpoints"
+MODELS_DIR = PROJECT_ROOT / "models"
+ABUSE_MODEL_DIR = MODELS_DIR / "abuse_distilbert"
 
 # Rating IMDb validi e fasce di valutazione (coerenti con il paper di riferimento)
 VALID_RATINGS = tuple(range(1, 11))
@@ -30,6 +35,7 @@ ABUSE_LABELS = {
     1: "Offensive Language",
     2: "Neither",
 }
+ABUSE_LABEL2ID = {label: idx for idx, label in ABUSE_LABELS.items()}
 
 # Etichette Emotion Analysis (dataset GoEmotions: 27 emozioni + Neutral)
 GO_EMOTIONS_LABELS = (
