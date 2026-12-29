@@ -1,0 +1,79 @@
+"""Configurazione centrale di percorsi, etichette e costanti del progetto."""
+
+from pathlib import Path
+
+# Percorsi principali del progetto
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = PROJECT_ROOT / "data"
+RAW_DATA_DIR = DATA_DIR / "raw"
+RAW_IMDB_DIR = RAW_DATA_DIR / "imdb"
+PROCESSED_DATA_DIR = DATA_DIR / "processed"
+
+# Rating IMDb validi e fasce di valutazione (coerenti con il paper di riferimento)
+VALID_RATINGS = tuple(range(1, 11))
+
+
+def rating_to_band(rating: int) -> str:
+    """Mappa un rating numerico (1-10) nella fascia corrispondente."""
+    if 1 <= rating <= 3:
+        return "low"
+    if 4 <= rating <= 6:
+        return "medium"
+    if 7 <= rating <= 10:
+        return "high"
+    raise ValueError(f"Rating fuori intervallo 1..10: {rating}")
+
+
+# Etichette Abuse Detection (dataset HSOL)
+ABUSE_LABELS = {
+    0: "Hate Speech",
+    1: "Offensive Language",
+    2: "Neither",
+}
+
+# Etichette Emotion Analysis (dataset GoEmotions: 27 emozioni + Neutral)
+GO_EMOTIONS_LABELS = (
+    "admiration",
+    "amusement",
+    "anger",
+    "annoyance",
+    "approval",
+    "caring",
+    "confusion",
+    "curiosity",
+    "desire",
+    "disappointment",
+    "disapproval",
+    "disgust",
+    "embarrassment",
+    "excitement",
+    "fear",
+    "gratitude",
+    "grief",
+    "joy",
+    "love",
+    "nervousness",
+    "optimism",
+    "pride",
+    "realization",
+    "relief",
+    "remorse",
+    "sadness",
+    "surprise",
+    "neutral",
+)
+
+# 5 aspetti cinematografici e polarità per Aspect-Based Sentiment Analysis (BART-large-MNLI)
+MOVIE_ASPECTS = (
+    "Storyline",
+    "Acting",
+    "Cinematography",
+    "Soundtrack",
+    "Rewatchability",
+)
+
+SENTIMENT_POLARITIES = ("positive", "negative", "neutral")
+
+# Modelli Hugging Face di riferimento
+DISTILBERT_BASE_MODEL = "distilbert-base-uncased"
+BART_ZERO_SHOT_MODEL = "facebook/bart-large-mnli"

@@ -1,0 +1,55 @@
+# --- File di tracciamento locale ---
+LOG_MODIFICHE.md
+
+# --- Appunti personali, proposta e script locali ---
+README_IT.md
+*.docx
+run_pipeline.sh
+clean_repo.sh
+build_study_map.sh
+study_map/
+pipeline_logs/
+pipeline_master.log
+Reviews
+
+# --- Cartelle originali del paper (mantenute solo in locale per i dati/riferimento) ---
+raw data and analysis/
+go_emotions_label_visualisation/
+Processed data and plots/
+4cases/
+high_frequency_words/
+
+# --- Dataset pesanti e file generati ---
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.csv
+*.tsv
+*.parquet
+*.zip
+*.tar.gz
+
+# --- Pesi modelli, checkpoint e log di training ---
+models/
+trained_model/
+go_emotions_trained_model/
+results/
+logs/
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# --- Ambienti Python, cache, IDE e OS ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.DS_Store
+*.log
