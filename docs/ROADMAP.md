@@ -4,33 +4,17 @@ Piano operativo derivato dalla proposta di progetto (*Beyond IMDb Ratings: An In
 
 ---
 
-## Strategia di Branching (Git)
-
-```text
-main        ──●──────────────────────────────────────────────●── (stabile / milestone)
-               \                                            /
-develop         └──●────●────●────●────●────●────●────●────●     (integrazione continua)
-                    \  / \  /
-feature/task-XX      ●●   ●●                                     (sviluppo singolo task)
-```
-
-- **`main`**: codice stabile e pronto per consegna/presentazione (si aggiorna solo con merge da `develop` alle milestone).
-- **`develop`**: branch principale di lavoro e integrazione tra i componenti del gruppo.
-- **`feature/task-XX-<nome>`**: un branch dedicato per ogni task, creato da `develop` e riunito in `develop` tramite Pull Request o merge al completamento e verifica dei test.
-
----
-
 ## Panoramica dei Task
 
 | # | Task | Branch suggerito | Stato | Dipendenze | Ambiente consigliato |
 |---|---|---|---|---|---|
-| 1 | Preprocessing IMDb e segmentazione frasi | *(già su `main`)* | Completato | — | Locale / Colab |
-| 2 | Abuse Detection (DistilBERT + HSOL) | `feature/task-02-abuse-detection` | Da fare | Task 1 | Google Colab (GPU) |
-| 3 | Emotion Analysis (DistilBERT + GoEmotions) | `feature/task-03-emotion-analysis` | Da fare | Task 1 | Google Colab (GPU) |
-| 4 | Aspect-Based Sentiment Analysis (BART-large-MNLI) | `feature/task-04-absa` | Da fare | Task 1 | Google Colab (GPU) |
-| 5 | Integrazione dataset analitico unificato | `feature/task-05-data-integration` | Da fare | Task 2, 3, 4 | Locale / Colab |
-| 6 | Esecuzione dei 7 esperimenti e visualizzazioni | `feature/task-06-experiments-viz` | Da fare | Task 5 | Locale / Colab |
-| 7 | Validazione manuale cross-domain su campione IMDb | `feature/task-07-manual-validation` | Da fare | Task 5 | Locale / Colab |
+| 1 | Preprocessing IMDb e segmentazione frasi | *(già su `main`)* | Completato | — | Locale (CPU) |
+| 2 | Abuse Detection (DistilBERT + HSOL) | `feature/task-02-abuse-detection` | Da fare | Task 1 | Locale (GPU CUDA) |
+| 3 | Emotion Analysis (DistilBERT + GoEmotions) | `feature/task-03-emotion-analysis` | Da fare | Task 1 | Locale (GPU CUDA) |
+| 4 | Aspect-Based Sentiment Analysis (BART-large-MNLI) | `feature/task-04-absa` | Da fare | Task 1 | Locale (GPU CUDA) |
+| 5 | Integrazione dataset analitico unificato | `feature/task-05-data-integration` | Da fare | Task 2, 3, 4 | Locale (CPU) |
+| 6 | Esecuzione dei 7 esperimenti e visualizzazioni | `feature/task-06-experiments-viz` | Da fare | Task 5 | Locale (CPU) |
+| 7 | Validazione manuale cross-domain su campione IMDb | `feature/task-07-manual-validation` | Da fare | Task 5 | Locale (CPU) |
 | 8 | Rifinitura finale, documentazione e release `v1.0` | `feature/task-08-final-report` | Da fare | Task 6, 7 | Locale |
 
 > **Nota sulla parallelizzazione:** i **Task 2, 3 e 4** dipendono solo dal Task 1 e sono indipendenti tra loro, quindi possono essere sviluppati in parallelo su branch separati (ideale per lavoro di gruppo).
@@ -53,7 +37,7 @@ feature/task-XX      ●●   ●●                                     (svilup
   1. Caricamento e split stratificato (train/val/test) del dataset HSOL (`labeled_data.csv`).
   2. Fine-tuning DistilBERT con gestione dello sbilanciamento delle classi (es. `class_weight` o metriche Macro-F1) e salvataggio pesi/metriche.
   3. Script/notebook di inferenza batchata su `imdb_reviews_clean.parquet` e `imdb_sentences.parquet` con salvataggio probabilità e classe predetta.
-- **Deliverable:** `src/abuse_detection.py`, `notebooks/02_abuse_detection_colab.ipynb`, `tests/test_abuse_detection.py`.
+- **Deliverable:** `src/abuse_detection.py`, `notebooks/02_abuse_detection.ipynb`, `tests/test_abuse_detection.py`.
 - **Output (ignorati da Git):** `abuse_reviews.parquet`, `abuse_sentences.parquet`, metriche JSON.
 - **Criterio di completamento:** modello valutato su test set HSOL (report + confusion matrix) e predizioni salvate a livello recensione e frase.
 
@@ -66,7 +50,7 @@ feature/task-XX      ●●   ●●                                     (svilup
   1. Caricamento di GoEmotions (`simplified`, split ufficiali `train`/`validation`/`test`).
   2. Fine-tuning multi-label (`BCEWithLogitsLoss`), taratura soglia di attivazione su validation set e calcolo Micro/Macro F1.
   3. Inferenza batchata su `imdb_reviews_clean.parquet` e `imdb_sentences.parquet` (salvando probabilità e top-k/etichette sopra soglia).
-- **Deliverable:** `src/emotion_analysis.py`, `notebooks/03_emotion_analysis_colab.ipynb`, `tests/test_emotion_analysis.py`.
+- **Deliverable:** `src/emotion_analysis.py`, `notebooks/03_emotion_analysis.ipynb`, `tests/test_emotion_analysis.py`.
 - **Output (ignorati da Git):** `emotions_reviews.parquet`, `emotions_sentences.parquet`, metriche JSON.
 - **Criterio di completamento:** valutazione multi-label documentata e predizioni coerenti su recensioni e frasi.
 
@@ -78,8 +62,8 @@ feature/task-XX      ●●   ●●                                     (svilup
 - **Attività:**
   1. Pipeline Zero-Shot con `facebook/bart-large-mnli` per estrazione multi-label degli aspetti a livello frase.
   2. Classificazione della polarità per ogni coppia *(frase, aspetto rilevato)*, così da distinguere giudizi opposti nella stessa recensione (es. trama negativa, recitazione positiva).
-  3. Supporto a **checkpointing incrementale** (salvataggio a blocchi su Drive/disco) e a un eventuale **campione stratificato riproducibile** qualora i tempi su GPU Colab rendano troppo lenta l'esecuzione sull'intero milione e mezzo di frasi.
-- **Deliverable:** `src/absa.py`, `notebooks/04_absa_colab.ipynb`, `tests/test_absa.py`.
+  3. Supporto a **precisione mista (`fp16`/`bf16`)**, **checkpointing incrementale su disco locale** (salvataggio a blocchi in `data/processed/checkpoints/` per poter riprendere senza perdere progressi) e opzione per un **campione stratificato riproducibile** qualora i tempi sull'intero milione e mezzo di frasi risultino troppo lunghi sulla GPU locale (8 GB VRAM).
+- **Deliverable:** `src/absa.py`, `notebooks/04_absa.ipynb`, `tests/test_absa.py`.
 - **Output (ignorati da Git):** `absa_sentences.parquet`, `absa_reviews_agg.parquet`.
 - **Criterio di completamento:** ogni frase/recensione analizzata contiene gli aspetti rilevati con punteggio e polarità associata.
 
