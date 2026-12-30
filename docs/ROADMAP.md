@@ -11,7 +11,7 @@ Piano operativo derivato dalla proposta di progetto (*Beyond IMDb Ratings: An In
 | 1 | Preprocessing IMDb e segmentazione frasi | *(già su `main`)* | Completato | — | Locale (CPU) |
 | 2 | Abuse Detection (DistilBERT + HSOL) | `feature/task-02-abuse-detection` | Completato | Task 1 | Locale (GPU CUDA) |
 | 3 | Emotion Analysis (DistilBERT + GoEmotions) | `feature/task-03-emotion-analysis` | Completato | Task 1 | Locale (GPU CUDA) |
-| 4 | Aspect-Based Sentiment Analysis (BART-large-MNLI) | `feature/task-04-absa` | Da fare | Task 1 | Locale (GPU CUDA) |
+| 4 | Aspect-Based Sentiment Analysis (BART-large-MNLI) | `feature/task-04-absa` | Completato | Task 1 | Locale (GPU CUDA) |
 | 5 | Integrazione dataset analitico unificato | `feature/task-05-data-integration` | Da fare | Task 2, 3, 4 | Locale (CPU) |
 | 6 | Esecuzione dei 7 esperimenti e visualizzazioni | `feature/task-06-experiments-viz` | Da fare | Task 5 | Locale (CPU) |
 | 7 | Validazione manuale cross-domain su campione IMDb | `feature/task-07-manual-validation` | Da fare | Task 5 | Locale (CPU) |
@@ -60,11 +60,11 @@ Piano operativo derivato dalla proposta di progetto (*Beyond IMDb Ratings: An In
 - **Branch:** `feature/task-04-absa`
 - **Obiettivo:** identificare i 5 aspetti cinematografici (`Storyline`, `Acting`, `Cinematography`, `Soundtrack`, `Rewatchability`) e determinare la polarità (`positive`, `negative`, `neutral`) associata a ciascun aspetto.
 - **Attività:**
-  1. Pipeline Zero-Shot con `facebook/bart-large-mnli` per estrazione multi-label degli aspetti a livello frase.
-  2. Classificazione della polarità per ogni coppia *(frase, aspetto rilevato)*, così da distinguere giudizi opposti nella stessa recensione (es. trama negativa, recitazione positiva).
-  3. Supporto a **precisione mista (`fp16`/`bf16`)**, **checkpointing incrementale su disco locale** (salvataggio a blocchi in `data/processed/checkpoints/` per poter riprendere senza perdere progressi) e opzione per un **campione stratificato riproducibile** qualora i tempi sull'intero milione e mezzo di frasi risultino troppo lunghi sulla GPU locale (8 GB VRAM).
-- **Deliverable:** `src/absa.py`, `notebooks/04_absa.ipynb`, `tests/test_absa.py`.
-- **Output (ignorati da Git):** `absa_sentences.parquet`, `absa_reviews_agg.parquet`.
+  1. Estrazione Zero-Shot dei 5 aspetti fedele a `paper_reference/aspect_classification/classification.py` (`facebook/bart-large-mnli`, `multi_label=True`, template `"This example is {}."`, soglia `> 0.3`).
+  2. Polarità **ibrida** per ciascun aspetto rilevato: `cardiffnlp/twitter-roberta-base-sentiment-latest` sulle frasi con 1 solo aspetto e `facebook/bart-large-mnli` con ipotesi mirate per aspetto sulle frasi con ≥2 aspetti (distingue giudizi opposti anche nella stessa frase), più aggregazione frase→recensione (`has_mixed_aspect_polarity`).
+  3. Supporto a **precisione mista (`fp16`)**, **checkpointing incrementale su disco locale** (blocchi da 20.000 frasi) e modalità sia su **campione stratificato riproducibile per `review_id`/rating** (es. 20.000 recensioni complete) sia sull'intero dataset.
+- **Deliverable:** `src/absa.py`, `notebooks/04_absa.ipynb`, `tests/test_absa.py`, `scripts/test_task4_manual.sh`.
+- **Output (ignorati da Git):** `absa_sentences*.parquet`, `absa_reviews_agg*.parquet`, `absa_summary*.json` (+ opzionale `absa_reviews_paper.parquet`).
 - **Criterio di completamento:** ogni frase/recensione analizzata contiene gli aspetti rilevati con punteggio e polarità associata.
 
 ---
