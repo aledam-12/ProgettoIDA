@@ -131,3 +131,5 @@ SENTIMENT_POLARITIES = ("positive", "negative", "neutral")
 # Modelli Hugging Face di riferimento
 DISTILBERT_BASE_MODEL = "distilbert-base-uncased"
 BART_ZERO_SHOT_MODEL = "facebook/bart-large-mnli"
+ROBERTA_SENTIMENT_MODEL = "cardiffnlp/twitter-roberta-base-sentiment-latest"
+ABSA_ASPECT_THRESHOLD = 0.3
