@@ -12,7 +12,7 @@ Piano operativo derivato dalla proposta di progetto (*Beyond IMDb Ratings: An In
 | 2 | Abuse Detection (DistilBERT + HSOL) | `feature/task-02-abuse-detection` | Completato | Task 1 | Locale (GPU CUDA) |
 | 3 | Emotion Analysis (DistilBERT + GoEmotions) | `feature/task-03-emotion-analysis` | Completato | Task 1 | Locale (GPU CUDA) |
 | 4 | Aspect-Based Sentiment Analysis (BART-large-MNLI) | `feature/task-04-absa` | Completato | Task 1 | Locale (GPU CUDA) |
-| 5 | Integrazione dataset analitico unificato | `feature/task-05-data-integration` | Da fare | Task 2, 3, 4 | Locale (CPU) |
+| 5 | Integrazione dataset analitico unificato | `feature/task-05-data-integration` | Completato | Task 2, 3, 4 | Locale (CPU) |
 | 6 | Esecuzione dei 7 esperimenti e visualizzazioni | `feature/task-06-experiments-viz` | Da fare | Task 5 | Locale (CPU) |
 | 7 | Validazione manuale cross-domain su campione IMDb | `feature/task-07-manual-validation` | Da fare | Task 5 | Locale (CPU) |
 | 8 | Rifinitura finale, documentazione e release `v1.0` | `feature/task-08-final-report` | Da fare | Task 6, 7 | Locale |
@@ -75,8 +75,8 @@ Piano operativo derivato dalla proposta di progetto (*Beyond IMDb Ratings: An In
 - **Attività:**
   1. Join e controlli di integrità (nessuna riga duplicata, nessun disallineamento di ID, verifica valori nulli).
   2. Calcolo di feature aggregate utili agli esperimenti (es. presenza di abuso nella recensione, emozioni prevalenti per frase/aspetto, flag di polarità mista).
-- **Deliverable:** `src/integrate.py`, `tests/test_integrate.py`.
-- **Output (ignorati da Git):** `master_reviews.parquet`, `master_sentences.parquet`.
+- **Deliverable:** `src/integrate.py`, `notebooks/05_data_integration.ipynb`, `tests/test_integrate.py`, `scripts/test_task5_manual.sh`.
+- **Output (ignorati da Git):** `master_reviews.parquet`, `master_sentences.parquet`, `master_summary.json`.
 - **Criterio di completamento:** dataset unificati verificati e pronti per gli esperimenti.
 
 ---
