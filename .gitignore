@@ -19,11 +19,13 @@ Processed data and plots/
 4cases/
 high_frequency_words/
 
-# --- Dataset pesanti e file generati ---
+# --- Dataset pesanti, report generati e file temporanei ---
 data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+reports/*
+!reports/.gitkeep
 *.csv
 *.tsv
 *.parquet

@@ -13,7 +13,7 @@ Piano operativo derivato dalla proposta di progetto (*Beyond IMDb Ratings: An In
 | 3 | Emotion Analysis (DistilBERT + GoEmotions) | `feature/task-03-emotion-analysis` | Completato | Task 1 | Locale (GPU CUDA) |
 | 4 | Aspect-Based Sentiment Analysis (BART-large-MNLI) | `feature/task-04-absa` | Completato | Task 1 | Locale (GPU CUDA) |
 | 5 | Integrazione dataset analitico unificato | `feature/task-05-data-integration` | Completato | Task 2, 3, 4 | Locale (CPU) |
-| 6 | Esecuzione dei 7 esperimenti e visualizzazioni | `feature/task-06-experiments-viz` | Da fare | Task 5 | Locale (CPU) |
+| 6 | Esecuzione dei 7 esperimenti e visualizzazioni | `feature/task-06-experiments-viz` | Completato | Task 5 | Locale (CPU) |
 | 7 | Validazione manuale cross-domain su campione IMDb | `feature/task-07-manual-validation` | Da fare | Task 5 | Locale (CPU) |
 | 8 | Rifinitura finale, documentazione e release `v1.0` | `feature/task-08-final-report` | Da fare | Task 6, 7 | Locale |
 
@@ -92,7 +92,8 @@ Piano operativo derivato dalla proposta di progetto (*Beyond IMDb Ratings: An In
   5. **Aspetti Cinematografici vs Emozioni** (quali emozioni accompagnano i giudizi su trama, recitazione, ecc.).
   6. **Linguaggio Offensivo in Contesti Positivi** (analisi qualitativa e quantitativa su rating alti / emozioni positive / polarità positiva).
   7. **Analisi Multidimensionale** (integrazione congiunta di rating, abuso, emozioni, aspetti e polarità).
-- **Deliverable:** `src/analysis.py`, `notebooks/05_experiments_and_plots.ipynb`, grafici/tabelle esportati.
+- **Deliverable:** `src/analysis.py`, `notebooks/06_experiments_and_plots.ipynb`, `tests/test_analysis.py`, `scripts/test_task6_manual.sh`.
+- **Output (ignorati da Git):** `reports/figures/*.png` (21 grafici singoli 300 dpi), `reports/tables/*.csv` (11 tabelle), `reports/experiments_summary.json`.
 - **Criterio di completamento:** tutti e 7 gli esperimenti riproducibili con grafici leggibili e tabelle numeriche salvate.
 
 ---
