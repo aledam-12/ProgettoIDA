@@ -14,7 +14,7 @@ Piano operativo derivato dalla proposta di progetto (*Beyond IMDb Ratings: An In
 | 4 | Aspect-Based Sentiment Analysis (BART-large-MNLI) | `feature/task-04-absa` | Completato | Task 1 | Locale (GPU CUDA) |
 | 5 | Integrazione dataset analitico unificato | `feature/task-05-data-integration` | Completato | Task 2, 3, 4 | Locale (CPU) |
 | 6 | Esecuzione dei 7 esperimenti e visualizzazioni | `feature/task-06-experiments-viz` | Completato | Task 5 | Locale (CPU) |
-| 7 | Validazione manuale cross-domain su campione IMDb | `feature/task-07-manual-validation` | Da fare | Task 5 | Locale (CPU) |
+| 7 | Validazione manuale cross-domain su campione IMDb | `feature/task-07-manual-validation` | Completato | Task 5 | Locale (CPU) |
 | 8 | Rifinitura finale, documentazione e release `v1.0` | `feature/task-08-final-report` | Da fare | Task 6, 7 | Locale |
 
 > **Nota sulla parallelizzazione:** i **Task 2, 3 e 4** dipendono solo dal Task 1 e sono indipendenti tra loro, quindi possono essere sviluppati in parallelo su branch separati (ideale per lavoro di gruppo).
@@ -105,7 +105,8 @@ Piano operativo derivato dalla proposta di progetto (*Beyond IMDb Ratings: An In
   1. Estrazione di un campione stratificato di recensioni/frasi IMDb (bilanciato per fascia di rating e casi con/senza linguaggio offensivo) in formato pronto per l'annotazione manuale.
   2. Annotazione manuale (con linee guida condivise dal gruppo) di: abuso, emozioni principali, aspetti e polarità.
   3. Confronto automatico tra ground truth manuale e predizioni dei modelli (Accuracy, Precision, Recall, F1, matrici di confusione, analisi degli errori).
-- **Deliverable:** `src/validation.py`, `notebooks/06_manual_validation.ipynb`, report metriche di validazione.
+- **Deliverable:** `src/validation.py`, `docs/VALIDATION_GUIDELINES.md`, `notebooks/07_manual_validation.ipynb`, `tests/test_validation.py`, `scripts/test_task7_manual.sh`.
+- **Output (ignorati da Git):** `reports/validation/validation_blind_template.csv`, `validation_reference_predictions.parquet`, `validation_metrics.json`, `validation_errors.csv`, `inter_annotator_agreement.json`, 5 grafici PNG (`reports/validation/figures/val*.png`).
 - **Criterio di completamento:** metriche di validazione cross-domain e analisi qualitativa degli errori documentate.
 
 ---
